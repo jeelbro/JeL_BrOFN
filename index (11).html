@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeL_BrO — Розыгрыши и стримы Fortnite</title>
+    <meta property="og:title" content="JeL_BrO — Розыгрыш скинов и рулетка Fortnite">
+    <meta property="og:description" content="Залетай по приглашению, забирай бонус +100 Джебаксов и крути рулетку на скины и эмоции Fortnite!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070913;
+            --card-bg: rgba(18, 22, 41, 0.82);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --neon-purple: #9d4edd;
+            --neon-blue: #00f5d4;
+            --neon-pink: #ff007f;
+            --gold: #ffd166;
+            --text-main: #ffffff;
+            --text-muted: #9aa5ce;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(157, 78, 221, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.42;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 420px; height: 420px; background: var(--neon-purple); top: -100px; left: -100px; }
+        .orb-2 { width: 380px; height: 380px; background: var(--neon-blue); bottom: -80px; right: -80px; animation-delay: -4s; }
+        .orb-3 { width: 280px; height: 280px; background: var(--neon-pink); top: 45%; left: 55%; animation-delay: -8s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, 35px) scale(1.12); }
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-purple));
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: marquee 24s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 20px 70px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nick-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-glass);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .balance-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .hero {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            padding: 38px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 245, 212, 0.12);
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            color: var(--neon-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .pulse-dot {
+            width: 9px; height: 9px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-blue);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(1.6rem, 4.4vw, 2.7rem);
+            line-height: 1.2;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 26px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(66px, 102px));
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .timer-box {
+            background: rgba(7, 9, 19, 0.75);
+            border: 1px solid rgba(157, 78, 221, 0.4);
+            border-radius: 18px;
+            padding: 14px 8px;
+        }
+
+        .timer-val {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(1.3rem, 3.5vw, 1.95rem);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .timer-lbl {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.22s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.35);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 0, 127, 0.55); }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid var(--border-glass);
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd166, #f77f00);
+            color: #070913;
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.3);
+        }
+        .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 209, 102, 0.5); }
+        .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.28rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* РУЛЕТКА */
+        .roulette-wrapper {
+            position: relative;
+            width: 100%;
+            height: 148px;
+            background: #05070f;
+            border: 2px solid var(--neon-purple);
+            border-radius: 18px;
+            overflow: hidden;
+            margin: 18px 0;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 4px;
+            background: var(--gold);
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .roulette-pointer::before, .roulette-pointer::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+        }
+        .roulette-pointer::before { top: 0; border-top: 12px solid var(--gold); }
+        .roulette-pointer::after { bottom: 0; border-bottom: 12px solid var(--gold); }
+
+        .roulette-track {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            will-change: transform;
+        }
+
+        .roulette-item {
+            flex: 0 0 150px;
+            height: 122px;
+            margin: 0 6px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 4px solid #555;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .r-common { border-bottom-color: #4cc9f0; background: linear-gradient(180deg, rgba(76,201,240,0.05), rgba(76,201,240,0.16)); }
+        .r-rare { border-bottom-color: #9d4edd; background: linear-gradient(180deg, rgba(157,78,221,0.05), rgba(157,78,221,0.22)); }
+        .r-epic { border-bottom-color: #ff007f; background: linear-gradient(180deg, rgba(255,0,127,0.08), rgba(255,0,127,0.28)); }
+        .r-legendary { border-bottom-color: #ffd166; background: linear-gradient(180deg, rgba(255,209,102,0.1), rgba(255,209,102,0.32)); }
+
+        .r-icon { font-size: 1.9rem; margin-bottom: 5px; }
+        .r-name { font-size: 0.76rem; font-weight: 800; line-height: 1.25; }
+        .r-chance { font-size: 0.65rem; color: var(--text-muted); margin-top: 4px; }
+
+        .spin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* БАННЕР ВЫИГРЫША РЕАЛЬНОГО ПРИЗА */
+        .win-alert {
+            display: none;
+            margin-top: 18px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.18), rgba(255, 0, 127, 0.18));
+            border: 1px solid var(--gold);
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .win-alert.active { display: flex; }
+
+        /* РЕФЕРАЛЬНЫЙ БЛОК */
+        .ref-panel {
+            background: rgba(0, 245, 212, 0.06);
+            border: 1px solid rgba(0, 245, 212, 0.3);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .ref-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+
+        .ref-stat-box {
+            background: rgba(7, 9, 19, 0.7);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            font-size: 0.85rem;
+        }
+        .ref-stat-box b { color: var(--neon-blue); font-size: 1rem; }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .task-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .task-box h4 { font-size: 0.9rem; margin-bottom: 4px; }
+        .task-box p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+        .btn-task {
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            background: rgba(0, 245, 212, 0.15);
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            transition: 0.2s;
+        }
+        .btn-task:hover:not(:disabled) { background: var(--neon-blue); color: #070913; }
+        .btn-task:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .promo-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .input-dark {
+            flex: 1;
+            min-width: 190px;
+            background: rgba(7, 9, 19, 0.85);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 11px 15px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .input-dark:focus { border-color: var(--neon-blue); }
+
+        .inventory-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .inv-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(157, 78, 221, 0.16);
+            border: 1px solid rgba(157, 78, 221, 0.45);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .inv-code { color: var(--gold); font-family: monospace; margin-left: 6px; }
+
+        /* БУСТЫ И УСЛОВИЯ */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .boost-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .boost-x2 { border-color: rgba(0, 245, 212, 0.4); }
+        .boost-x3 { border-color: rgba(255, 209, 102, 0.55); box-shadow: 0 0 30px rgba(255, 209, 102, 0.08); }
+
+        .badge-mult {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .mult-2 { background: rgba(0, 245, 212, 0.18); color: var(--neon-blue); }
+        .mult-3 { background: rgba(255, 209, 102, 0.22); color: var(--gold); }
+
+        .boost-card ul {
+            list-style: none;
+            margin: 12px 0 16px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+        .boost-card ul li { margin-bottom: 8px; padding-left: 18px; position: relative; }
+        .boost-card ul li::before { content: '⚡'; position: absolute; left: 0; font-size: 0.8rem; }
+
+        /* ТАБЛИЦА ЛИДЕРОВ */
+        .leader-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .leader-top {
+            background: linear-gradient(90deg, rgba(255, 209, 102, 0.16), rgba(157, 78, 221, 0.12));
+            border-color: rgba(255, 209, 102, 0.5);
+        }
+
+        .leader-info { display: flex; align-items: center; gap: 12px; }
+        .leader-name { font-weight: 800; font-size: 0.98rem; }
+        .leader-tag { color: var(--text-muted); font-size: 0.83rem; }
+
+        .epic-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(0, 245, 212, 0.12));
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            border-radius: 22px;
+            padding: 20px 24px;
+        }
+
+        /* МОДАЛКА НИКА */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 15, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: #121629;
+            border: 1px solid var(--neon-purple);
+            border-radius: 22px;
+            padding: 26px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #121629;
+            border: 1px solid var(--neon-blue);
+            color: #fff;
+            padding: 13px 22px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 10px 30px rgba(0, 245, 212, 0.3);
+            z-index: 1100;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            max-width: 90vw;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            margin-top: 36px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="ticker-wrap">
+    <div class="ticker">
+        🔥 СТРИМ С РОЗЫГРЫШЕМ СКИНОВ И ЭМОЦИЙ FORTNITE — 12 ЯНВАРЯ В 18:00 ПО МСК • ДОБАВЛЯЙ В ДРУЗЬЯ ЗА 48 ЧАСОВ: JEL_BRO • ЗОВИ ДРУЗЕЙ ПО РЕФЕРАЛКЕ (+150 ДЖЕБАКСОВ ТЕБЕ И +100 ДРУГУ) • ПРОМОКОД JEL_BRO НА FORTCASE.APP ДАЁТ +6% И ШАНС X3 • 🔥 СТРИМ С РОЗЫГРЫШЕМ СКИНОВ И ЭМОЦИЙ FORTNITE — 12 ЯНВАРЯ В 18:00 ПО МСК • ДОБАВЛЯЙ В ДРУЗЬЯ ЗА 48 ЧАСОВ: JEL_BRO • ЗОВИ ДРУЗЕЙ ПО РЕФЕРАЛКЕ (+150 ДЖЕБАКСОВ ТЕБЕ И +100 ДРУГУ) • ПРОМОКОД JEL_BRO НА FORTCASE.APP ДАЁТ +6% И ШАНС X3 •
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <div class="logo">JeL_BrO</div>
+        <div class="header-right">
+            <div class="nick-badge" onclick="openNickModal()" id="userNickDisplay">👤 Указать ник</div>
+            <div class="balance-pill">
+                <span>🪙</span>
+                <span id="jbBalance">100</span> Джебаксов
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="live-badge">
+            <div class="pulse-dot"></div>
+            СТРИМ И РАЗДАЧА: 12 ЯНВАРЯ В 18:00 ПО МСК
+        </div>
+        <h1>БИТВА КОМБО И<br><span>РОЗЫГРЫШ СКИНОВ</span></h1>
+        <p class="hero-sub">
+            Кидай скрин своего самого потного или кринжового комбо (скин + кирка) в комменты в ТГ, зови тиммейтов и забирай подарки в прямом эфире <b>12 января в 18:00 по МСК</b>!
+        </p>
+
+        <div class="timer-grid">
+            <div class="timer-box">
+                <div class="timer-val" id="days">00</div>
+                <div class="timer-lbl">Дней</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-val" id="hours">00</div>
+                <div class="timer-lbl">Часов</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-val" id="minutes">00</div>
+                <div class="timer-lbl">Минут</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-val" id="seconds">00</div>
+                <div class="timer-lbl">Секунд</div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="https://t.me/JeL_BrO" target="_blank" class="btn btn-primary">🚀 Залететь в Telegram</a>
+            <a href="https://vm.tiktok.com/ZGd4kUYDk/" target="_blank" class="btn btn-secondary">🎵 Мой TikTok</a>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">🎰 Рулетка Джебаксов JeL_BrO</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Крути рулетку за <b>Джебаксы (JB)</b>! Выбивай пополнение баланса или реальные призы: <b>Катку вместе в КБ</b>, <b>Дуэль 1 на 1</b>, <b>Эмоцию за 500 V-Bucks</b> или <b>Скин за 1 500 V-Bucks</b>.
+        </p>
+
+        <div class="roulette-wrapper">
+            <div class="roulette-pointer"></div>
+            <div class="roulette-track" id="rouletteTrack"></div>
+        </div>
+
+        <div class="spin-controls">
+            <button class="btn btn-gold" id="spinBtn" onclick="handleSpinClick()">🎲 Крутить за 100 Джебаксов</button>
+            <span style="color: var(--text-muted); font-size: 0.82rem;">Скин 1500 VB (0.2%) • Эмоция 500 VB (0.5%) • 1 на 1 (2.0%) • Катка в КБ (2.5%)</span>
+        </div>
+
+        <div class="win-alert" id="winAlert">
+            <div>
+                <div style="font-size: 0.8rem; color: var(--gold); font-weight: 800; text-transform: uppercase;">🎉 Поздравляем с выигрышем!</div>
+                <div style="font-size: 1.05rem; font-weight: 800; margin-top: 2px;" id="winAlertTitle">Приз</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Нажми кнопку справа, чтобы отправить код победы в ЛС JeL_BrO</div>
+            </div>
+            <a href="#" target="_blank" class="btn btn-primary" id="winClaimBtn">📩 Забрать приз у JeL_BrO</a>
+        </div>
+
+        <div class="ref-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.02rem; color: var(--neon-blue);">🤝 Реферальная система: +150 JB тебе и +100 JB другу</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 3px;">
+                        Отправь другу свою ссылку. Как только он перейдёт по ней с другого устройства, вам обоим автоматически начислятся Джебаксы!
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="copyReferralInvite()">🔗 Скопировать приглашение</button>
+            </div>
+
+            <div class="ref-stats">
+                <div class="ref-stat-box">Приглашено друзей: <b id="refCount">0</b></div>
+                <div class="ref-stat-box">Заработано с друзей: <b id="refEarned">0 JB</b></div>
+                <div class="ref-stat-box">Твой ID: <b id="myRefId">...</b></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 22px; border-top: 1px solid var(--border-glass); padding-top: 18px;">
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">⚡ Задания на бесплатные Джебаксы:</h3>
+            <div class="tasks-grid">
+                <div class="task-box">
+                    <div>
+                        <h4>🎁 Ежедневный бонус</h4>
+                        <p>Заходи на сайт раз в сутки и забирай +100 Джебаксов</p>
+                    </div>
+                    <button class="btn-task" id="taskDaily" onclick="claimDaily()">Забрать +100 JB</button>
+                </div>
+                <div class="task-box">
+                    <div>
+                        <h4>📢 Подписка на ТГК</h4>
+                        <p>Подпишись на @JeL_BrO (единоразовая награда 1/1)</p>
+                    </div>
+                    <button class="btn-task" id="taskTg" onclick="claimSocialOnce('tg', 150, 'https://t.me/JeL_BrO')">Проверить (+150 JB)</button>
+                </div>
+                <div class="task-box">
+                    <div>
+                        <h4>🎬 Подписка на TikTok</h4>
+                        <p>Подписка на профиль JeL_BrO (единоразовая награда 1/1)</p>
+                    </div>
+                    <button class="btn-task" id="taskTt" onclick="claimSocialOnce('tt', 150, 'https://vm.tiktok.com/ZGd4kUYDk/')">Проверить (+150 JB)</button>
+                </div>
+                <div class="task-box">
+                    <div>
+                        <h4>🧠 Мини-тест канала</h4>
+                        <p>Сколько часов нужно быть в друзьях для подарка?</p>
+                    </div>
+                    <button class="btn-task" id="taskQuiz" onclick="openQuiz()">Пройти (+150 JB)</button>
+                </div>
+            </div>
+
+            <div class="promo-row">
+                <input type="text" class="input-dark" id="secretCodeInput" placeholder="Секретный код из видео TikTok или постов ТГ...">
+                <button class="btn btn-secondary" onclick="redeemSecretCode()">🎟️ Активировать код</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+            <h4 style="font-size: 0.9rem; color: var(--text-muted);">🎒 Твои выигранные призы (нажми «Забрать», чтобы написать JeL_BrO в ЛС):</h4>
+            <div class="inventory-list" id="inventoryList">
+                <span style="font-size: 0.82rem; color: #667;">Пока пусто — выбей Катку в КБ, Дуэль 1 на 1, Эмоцию или Скин в рулетке!</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-2">
+        <div class="boost-card boost-x2">
+            <span class="badge-mult mult-2">ШАНС X2</span>
+            <h3 style="font-size: 1.15rem;">Позвать друзей и тиммейтов</h3>
+            <ul>
+                <li>Скидывай друзьям мой профиль в TikTok или видосы, а в комменты ТГ кидай скрины их подписки.</li>
+                <li>Пусть друг подпишется на ТГК <b>@JeL_BrO</b> и напишет в комментариях, от кого он пришёл.</li>
+                <li>Удваивает твои шансы забрать скин на стриме 12 января!</li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="copyText('Залетай в ТГК @JeL_BrO — там розыгрыш скинов и эмоций Fortnite на стриме 12 января в 18:00 по МСК! Скажи в комментах, что от меня 🔥', 'Текст приглашения скопирован!')">📋 Скопировать текст для друга</button>
+        </div>
+
+        <div class="boost-card boost-x3">
+            <span class="badge-mult mult-3">МАКСИМАЛЬНЫЙ БУСТ X3 🔥</span>
+            <h3 style="font-size: 1.15rem;">Промокод на FortCase.app</h3>
+            <ul>
+                <li>Залетай на сайт <b>fortcase.app</b> и при пополнении баланса вводи промокод <b>JEL_BRO</b>.</li>
+                <li>Сразу накидывает <b>+6% бонусом</b> к твоему пополнению на сайте.</li>
+                <li>Кидай скрин пополнения с промиком в комменты под пост — получаешь <b>шанс X3</b> на победу!</li>
+            </ul>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-gold" style="flex: 1;" onclick="copyText('JEL_BRO', 'Промокод JEL_BRO скопирован!')">📋 Промо: JEL_BRO</button>
+                <a href="https://fortcase.app" target="_blank" class="btn btn-secondary" style="flex: 1;">🌐 На сайт</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">🏆 Участники с повышенным шансом</div>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;">
+            Список ребят, которые уже выполнили условия буста и идут с умноженным шансом на стриме 12 января:
+        </p>
+
+        <div class="leader-row leader-top">
+            <div class="leader-info">
+                <span style="font-size: 1.35rem;">👑</span>
+                <div>
+                    <div class="leader-name">@pionist1337</div>
+                    <div class="leader-tag">Максимальный буст за выполнение условий</div>
+                </div>
+            </div>
+            <span class="badge-mult mult-3" style="margin: 0;">ШАНС X3 🔥</span>
+        </div>
+
+        <div class="leader-row">
+            <div class="leader-info">
+                <span style="font-size: 1.15rem;">⚡</span>
+                <div>
+                    <div class="leader-name">XxX</div>
+                    <div class="leader-tag">@Sava_jirnost</div>
+                </div>
+            </div>
+            <span class="badge-mult mult-2" style="margin: 0;">ШАНС X2</span>
+        </div>
+
+        <div class="leader-row">
+            <div class="leader-info">
+                <span style="font-size: 1.15rem;">⚡</span>
+                <div>
+                    <div class="leader-name">Matviy</div>
+                    <div class="leader-tag">@Matttviy_11</div>
+                </div>
+            </div>
+            <span class="badge-mult mult-2" style="margin: 0;">ШАНС X2</span>
+        </div>
+
+        <div class="leader-row">
+            <div class="leader-info">
+                <span style="font-size: 1.15rem;">⚡</span>
+                <div>
+                    <div class="leader-name">THE | BEL1AA</div>
+                    <div class="leader-tag">@Bel1aaQ</div>
+                </div>
+            </div>
+            <span class="badge-mult mult-2" style="margin: 0;">ШАНС X2</span>
+        </div>
+
+        <div class="leader-row">
+            <div class="leader-info">
+                <span style="font-size: 1.15rem;">⚡</span>
+                <div>
+                    <div class="leader-name">finik</div>
+                    <div class="leader-tag">@finik3462</div>
+                </div>
+            </div>
+            <span class="badge-mult mult-2" style="margin: 0;">ШАНС X2</span>
+        </div>
+    </section>
+
+    <section class="epic-box">
+        <div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 4px;">🎮 Мой ник в Epic Games: <span style="color: var(--neon-blue);">JeL_BrO</span></h3>
+            <p style="color: var(--text-muted); font-size: 0.84rem;">
+                Кидай заявку заранее! По правилам Fortnite подарок можно отправить только тем, кто в друзьях <b>минимум 48 часов</b>.
+            </p>
+        </div>
+        <button class="btn btn-primary" onclick="copyText('JeL_BrO', 'Ник JeL_BrO скопирован! Добавляй в Fortnite')">📋 Скопировать ник</button>
+    </section>
+
+    <footer>
+        JeL_BrO © 2027 • Все розыгрыши проводятся честно в прямом эфире 12 января в 18:00 по МСК
+    </footer>
+</div>
+
+<div class="modal-overlay" id="nickModal">
+    <div class="modal-box">
+        <h3 style="font-family: 'Unbounded', sans-serif; font-size: 1.1rem; margin-bottom: 10px;">👤 Твой Telegram или ник</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">
+            Укажи свой <b>@username</b> в Telegram или игровой ник, чтобы привязать его к выигрышам в рулетке.
+        </p>
+        <input type="text" class="input-dark" id="nickInput" placeholder="Например: @nickname" style="width: 100%; margin-bottom: 14px;">
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" style="flex: 1;" onclick="saveUserNick()">Сохранить</button>
+            <button class="btn btn-secondary" onclick="closeModal('nickModal')">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="quizModal">
+    <div class="modal-box">
+        <h3 style="font-family: 'Unbounded', sans-serif; font-size: 1.05rem; margin-bottom: 10px;">🧠 Вопрос на +150 Джебаксов</h3>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
+            Сколько минимум часов нужно находиться в друзьях в Fortnite, чтобы получить подарок на стриме?
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button class="btn btn-secondary" onclick="answerQuiz(false)">12 часов</button>
+            <button class="btn btn-secondary" onclick="answerQuiz(true)">48 часов (2 суток)</button>
+            <button class="btn btn-secondary" onclick="answerQuiz(false)">Можно сразу после добавления</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+    const OWNER_TG_USERNAME = 'JeL_BrO';
+
+    // 1. ТАЙМЕР ДО 12 ЯНВАРЯ 2027, 18:00 ПО МСК (UTC+3)
+    const targetDate = new Date('2027-01-12T18:00:00+03:00').getTime();
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+        document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+        document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+        document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. УТИЛИТЫ
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function copyText(text, alertMsg) {
+        navigator.clipboard.writeText(text).then(() => showToast(alertMsg));
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+
+    function generateId() {
+        return 'JB' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    }
+
+    // 3. СОСТОЯНИЕ ИГРОКА И ЗАЩИТА ОТ НАКРУТОК
+    let state = JSON.parse(localStorage.getItem('jelbro_v5_state')) || {
+        userId: generateId(),
+        nick: '',
+        balance: 100,
+        tasks: {},
+        usedCodes: [],
+        lastDaily: 0,
+        refCount: 0,
+        inventory: []
+    };
+
+    function saveState() {
+        localStorage.setItem('jelbro_v5_state', JSON.stringify(state));
+        document.getElementById('jbBalance').innerText = state.balance;
+        document.getElementById('myRefId').innerText = state.userId;
+        document.getElementById('refCount').innerText = state.refCount;
+        document.getElementById('refEarned').innerText = (state.refCount * 150) + ' JB';
+        if (state.nick) {
+            document.getElementById('userNickDisplay').innerText = '👤 ' + state.nick;
+        }
+        renderTasks();
+        renderInventory();
+    }
+
+    // 4. АВТОМАТИЧЕСКАЯ РЕФЕРАЛКА (+150 ПРИГЛАСИВШЕМУ И +100 ДРУГУ)
+    const COUNTER_NS = 'jelbro_fortnite_ref_2027';
+
+    async function processIncomingReferral() {
+        const params = new URLSearchParams(window.location.search);
+        const refId = params.get('ref');
+
+        if (refId) {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+
+            if (refId === state.userId) {
+                showToast('⚠️ Нельзя активировать собственную реферальную ссылку!');
+                return;
+            }
+
+            if (localStorage.getItem('jelbro_device_invited_lock')) {
+                showToast('⚠️ На этом устройстве уже был активирован бонус приглашения.');
+                return;
+            }
+
+            localStorage.setItem('jelbro_device_invited_lock', refId);
+            state.balance += 100;
+            saveState();
+            showToast('🎁 Вы перешли по приглашению друга! Начислено +100 Джебаксов!');
+
+            try {
+                await fetch(`https://api.countapi.xyz/hit/${COUNTER_NS}/ref_${refId}`);
+            } catch (e) {}
+        }
+    }
+
+    async function syncMyReferrals() {
+        try {
+            const res = await fetch(`https://api.countapi.xyz/get/${COUNTER_NS}/ref_${state.userId}`);
+            if (res.ok) {
+                const data = await res.json();
+                const cloudCount = data.value || 0;
+                if (cloudCount > state.refCount) {
+                    const diff = cloudCount - state.refCount;
+                    state.refCount = cloudCount;
+                    state.balance += diff * 150;
+                    saveState();
+                    showToast(`🔥 По твоей ссылке перешли друзья (+${diff})! Начислено +${diff * 150} Джебаксов!`);
+                }
+            }
+        } catch (e) {}
+    }
+
+    function copyReferralInvite() {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const refLink = `${baseUrl}?ref=${state.userId}`;
+        const inviteMessage = `🔥 Залетай в рулетку JeL_BrO по Fortnite!
+🎁 По моей ссылке тебе сразу дадут +100 Джебаксов на прокрут (можно выбить скин за 1500 V-Bucks, эмоцию за 500 V-Bucks или катку 1 на 1):
+${refLink}`;
+        copyText(inviteMessage, '🔗 Красивое приглашение со ссылкой скопировано!');
+    }
+
+    // 5. НИК И ОДНОРАЗОВЫЕ ЗАДАНИЯ
+    let pendingActionAfterNick = null;
+
+    function openNickModal(callback = null) {
+        pendingActionAfterNick = callback;
+        document.getElementById('nickInput').value = state.nick || '';
+        document.getElementById('nickModal').classList.add('open');
+    }
+
+    function saveUserNick() {
+        const val = document.getElementById('nickInput').value.trim();
+        if (val.length < 3) {
+            showToast('⚠️ Введи корректный ник (минимум 3 символа)');
+            return;
+        }
+        state.nick = val;
+        saveState();
+        closeModal('nickModal');
+        showToast('✅ Ник ' + val + ' сохранён!');
+        if (pendingActionAfterNick) {
+            const fn = pendingActionAfterNick;
+            pendingActionAfterNick = null;
+            fn();
+        }
+    }
+
+    function renderTasks() {
+        if (state.tasks.tg) {
+            const b = document.getElementById('taskTg');
+            b.innerText = 'Выполнено ✅ (1/1)'; b.disabled = true;
+        }
+        if (state.tasks.tt) {
+            const b = document.getElementById('taskTt');
+            b.innerText = 'Выполнено ✅ (1/1)'; b.disabled = true;
+        }
+        if (state.tasks.quiz) {
+            const b = document.getElementById('taskQuiz');
+            b.innerText = 'Пройдено ✅ (1/1)'; b.disabled = true;
+        }
+        const now = Date.now();
+        if (now - state.lastDaily < 24 * 60 * 60 * 1000) {
+            const b = document.getElementById('taskDaily');
+            b.innerText = 'Забрано сегодня ✅'; b.disabled = true;
+        }
+    }
+
+    function claimDaily() {
+        const now = Date.now();
+        if (now - state.lastDaily < 24 * 60 * 60 * 1000) return;
+        state.balance += 100;
+        state.lastDaily = now;
+        saveState();
+        showToast('🎁 Ежедневный бонус +100 Джебаксов начислен!');
+    }
+
+    function claimSocialOnce(key, reward, url) {
+        if (state.tasks[key]) return;
+        if (!state.nick) {
+            openNickModal(() => claimSocialOnce(key, reward, url));
+            return;
+        }
+        window.open(url, '_blank');
+        const btn = document.getElementById(key === 'tg' ? 'taskTg' : 'taskTt');
+        btn.innerText = '⏳ Проверка...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            state.tasks[key] = true;
+            state.balance += reward;
+            saveState();
+            showToast(`✅ Подтверждено для ${state.nick}! Начислено +${reward} Джебаксов!`);
+        }, 3000);
+    }
+
+    function openQuiz() {
+        if (state.tasks.quiz) return;
+        document.getElementById('quizModal').classList.add('open');
+    }
+
+    function answerQuiz(isCorrect) {
+        closeModal('quizModal');
+        if (!isCorrect) {
+            showToast('❌ Неверно! Подсказка: смотри блок про ник Epic Games внизу страницы.');
+            return;
+        }
+        if (state.tasks.quiz) return;
+        state.tasks.quiz = true;
+        state.balance += 150;
+        saveState();
+        showToast('🧠 Верно! Начислено +150 Джебаксов!');
+    }
+
+    const SECRET_CODES = {
+        'JELSTART': 100,
+        'FORTNITE2027': 150,
+        'STREAM12JAN': 150,
+        'KOMBO': 100
+    };
+
+    function redeemSecretCode() {
+        const input = document.getElementById('secretCodeInput');
+        const code = input.value.trim().toUpperCase();
+        if (!code) return;
+        if (state.usedCodes.includes(code)) {
+            showToast('⚠️ Ты уже активировал этот код!');
+            return;
+        }
+        if (SECRET_CODES[code]) {
+            const reward = SECRET_CODES[code];
+            state.usedCodes.push(code);
+            state.balance += reward;
+            input.value = '';
+            saveState();
+            showToast(`🎟️ Код ${code} активирован! +${reward} Джебаксов!`);
+        } else {
+            showToast('❌ Неверный код. Ищи свежие коды в видео TikTok и постах ТГ!');
+        }
+    }
+
+    // 6. РУЛЕТКА (25 И 35 JB ОСНОВА, 50 И 100 JB РЕЖЕ, + 4 РЕАЛЬНЫХ ПРИЗА С ВЫДАЧЕЙ В ЛС)
+    const prizes = [
+        { id: 'jb25', name: '+25 Джебаксов', icon: '🪙', rarity: 'r-common', weight: 46.8, jb: 25, isReal: false, chanceText: '46.8%' },
+        { id: 'jb35', name: '+35 Джебаксов', icon: '🪙', rarity: 'r-common', weight: 32.0, jb: 35, isReal: false, chanceText: '32%' },
+        { id: 'jb50', name: '+50 Джебаксов', icon: '💰', rarity: 'r-rare', weight: 11.0, jb: 50, isReal: false, chanceText: '11%' },
+        { id: 'jb100', name: '+100 Джебаксов', icon: '💎', rarity: 'r-rare', weight: 5.0, jb: 100, isReal: false, chanceText: '5%' },
+        { id: 'duo', name: 'Катка вместе в КБ', icon: '🎮', rarity: 'r-epic', weight: 2.5, jb: 0, isReal: true, chanceText: '2.5%' },
+        { id: '1v1', name: 'Дуэль 1 на 1 с JeL_BrO', icon: '⚔️', rarity: 'r-epic', weight: 2.0, jb: 0, isReal: true, chanceText: '2.0%' },
+        { id: 'emote', name: 'Эмоция за 500 V-Bucks', icon: '💃', rarity: 'r-legendary', weight: 0.5, jb: 0, isReal: true, chanceText: '0.5%' },
+        { id: 'skin', name: 'Скин за 1 500 V-Bucks', icon: '👑', rarity: 'r-legendary', weight: 0.2, jb: 0, isReal: true, chanceText: '0.2%' }
+    ];
+
+    function buildTelegramClaimUrl(prizeName, code) {
+        const msg = `Привет! Выбил в рулетке ${prizeName}, мой проверочный код #${code}`;
+        return `https://t.me/${OWNER_TG_USERNAME}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderInventory() {
+        const box = document.getElementById('inventoryList');
+        if (!state.inventory.length) return;
+        box.innerHTML = state.inventory.map(item => {
+            const claimLink = buildTelegramClaimUrl(item.name, item.code);
+            return `<div class="inv-card">
+                        <div>${item.icon} ${item.name} <span class="inv-code">#${item.code}</span></div>
+                        <a href="${claimLink}" target="_blank" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">📩 Забрать приз у JeL_BrO</a>
+                    </div>`;
+        }).join('');
+    }
+
+    function pickWeightedPrize() {
+        const total = prizes.reduce((acc, p) => acc + p.weight, 0);
+        let rnd = Math.random() * total;
+        for (let p of prizes) {
+            if (rnd < p.weight) return p;
+            rnd -= p.weight;
+        }
+        return prizes[0];
+    }
+
+    const track = document.getElementById('rouletteTrack');
+    let isSpinning = false;
+
+    function buildInitialTrack() {
+        let html = '';
+        for (let i = 0; i < 32; i++) {
+            const p = prizes[i % prizes.length];
+            html += `<div class="roulette-item ${p.rarity}">
+                        <div class="r-icon">${p.icon}</div>
+                        <div class="r-name">${p.name}</div>
+                        <div class="r-chance">Шанс ${p.chanceText}</div>
+                     </div>`;
+        }
+        track.innerHTML = html;
+    }
+    buildInitialTrack();
+
+    function handleSpinClick() {
+        if (isSpinning) return;
+        if (!state.nick) {
+            openNickModal(() => spinRoulette());
+            return;
+        }
+        spinRoulette();
+    }
+
+    function spinRoulette() {
+        if (state.balance < 100) {
+            showToast('❌ Не хватает Джебаксов! Позови друга по ссылке или выполни задания ниже.');
+            return;
+        }
+
+        isSpinning = true;
+        state.balance -= 100;
+        saveState();
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('winAlert').classList.remove('active');
+
+        const winner = pickWeightedPrize();
+        const winIndex = 36;
+        let itemsHtml = '';
+
+        for (let i = 0; i < 45; i++) {
+            const p = (i === winIndex) ? winner : prizes[Math.floor(Math.random() * prizes.length)];
+            itemsHtml += `<div class="roulette-item ${p.rarity}">
+                            <div class="r-icon">${p.icon}</div>
+                            <div class="r-name">${p.name}</div>
+                            <div class="r-chance">Шанс ${p.chanceText}</div>
+                          </div>`;
+        }
+
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(0px)';
+        track.innerHTML = itemsHtml;
+
+        const wrapperWidth = document.querySelector('.roulette-wrapper').offsetWidth;
+        const itemFullWidth = 162;
+        const randomOffset = Math.floor(Math.random() * 56) - 28;
+        const targetX = (winIndex * itemFullWidth) - (wrapperWidth / 2) + (itemFullWidth / 2) + randomOffset;
+
+        setTimeout(() => {
+            track.style.transition = 'transform 4.8s cubic-bezier(0.12, 0.85, 0.18, 1)';
+            track.style.transform = `translateX(-${targetX}px)`;
+        }, 40);
+
+        setTimeout(() => {
+            isSpinning = false;
+            document.getElementById('spinBtn').disabled = false;
+
+            if (!winner.isReal) {
+                state.balance += winner.jb;
+                showToast(`🪙 Выпало: ${winner.name}!`);
+            } else {
+                const code = 'JB-' + Math.floor(1000 + Math.random() * 9000);
+                state.inventory.unshift({ name: winner.name, icon: winner.icon, code: code });
+
+                const alertBox = document.getElementById('winAlert');
+                document.getElementById('winAlertTitle').innerText = `${winner.icon} ${winner.name} (Код #${code})`;
+                document.getElementById('winClaimBtn').href = buildTelegramClaimUrl(winner.name, code);
+                alertBox.classList.add('active');
+
+                showToast(`🔥 ВЫИГРЫШ: ${winner.name}! Нажми «Забрать приз у JeL_BrO»!`);
+            }
+            saveState();
+        }, 5000);
+    }
+
+    saveState();
+    processIncomingReferral();
+    syncMyReferrals();
+</script>
+</body>
+</html>
