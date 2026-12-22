@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeL_BrO — Розыгрыш и Стрим Fortnite</title>
+    <style>
+        :root {
+            --bg-dark: #0b0e17;
+            --card-bg: #151b2b;
+            --accent-blue: #00d2ff;
+            --accent-purple: #9d4edd;
+            --accent-gold: #ffd166;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .timer-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            border-radius: 12px;
+            padding: 12px 5px;
+        }
+
+        .timer-num {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rules-list li {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-purple);
+            font-size: 0.95rem;
+        }
+
+        .nick-copy {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px dashed var(--accent-blue);
+            transition: 0.2s;
+        }
+
+        .nick-copy:hover {
+            background: var(--accent-blue);
+            color: #000;
+        }
+
+        .boosts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .boost-item {
+            background: rgba(255, 209, 102, 0.08);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .boost-tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .top-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .mult-badge {
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .x3 { background: linear-gradient(90deg, #ff416c, #ff4b2b); color: #fff; }
+        .x2 { background: var(--accent-blue); color: #000; }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            transition: transform 0.2s, opacity 0.2s;
+            color: #fff;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .btn-tg { background: #229ED9; }
+        .btn-twitch { background: #9146FF; }
+        .btn-tt { background: #111111; border: 1px solid #333; }
+        .btn-donate { background: linear-gradient(90deg, #f7971e, #ffd200); color: #000; }
+        .btn-case { background: linear-gradient(90deg, #8e2de2, #4a00e0); }
+
+        .promo-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.7rem; }
+            .boosts { grid-template-columns: 1fr; }
+            .timer-num { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="badge">Fortnite Giveaway & Stream</div>
+        <h1>Розыгрыш от JeL_BrO</h1>
+    </header>
+
+    <div class="card">
+        <div class="card-title">⏳ До стрима и итогов (12 января, 18:00 МСК)</div>
+        <div class="timer-grid" id="countdown">
+            <div class="timer-box"><span class="timer-num" id="days">00</span><span class="timer-label">Дней</span></div>
+            <div class="timer-box"><span class="timer-num" id="hours">00</span><span class="timer-label">Часов</span></div>
+            <div class="timer-box"><span class="timer-num" id="minutes">00</span><span class="timer-label">Минут</span></div>
+            <div class="timer-box"><span class="timer-num" id="seconds">00</span><span class="timer-label">Секунд</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 Как принять участие</div>
+        <ul class="rules-list">
+            <li>1️⃣ Подпишись на Telegram-канал <strong>@JeL_BrO</strong>, Twitch <strong>twitch.tv/jel_bro</strong> и TikTok <strong>@jeel_bro0</strong>.</li>
+            <li>2️⃣ Добавь меня в друзья в Fortnite: <span class="nick-copy" onclick="copyNick()" title="Нажми, чтобы скопировать">Jeel_BrO</span> (нажми на ник, чтобы скопировать). Важно: нужно быть в друзьях <strong>минимум 48 часов</strong>, иначе игра не даст отправить подарок!</li>
+            <li>3️⃣ Скинь в комментарии под постом в Telegram <strong>скриншот своего любимого скина из шкафчика</strong> и напиши свой игровой ник.</li>
+        </ul>
+
+        <div class="boosts">
+            <div class="boost-item">
+                <span class="boost-tag">ШАНС X2</span><br>
+                За поддержку стрима на <strong>DonationAlerts</strong> (укажи свой ник/ТГ в сообщении).
+            </div>
+            <div class="boost-item">
+                <span class="boost-tag">ШАНС X3</span><br>
+                За пополнение на <strong>FortCase</strong> с промокодом <strong>JEL_BRO</strong> (скрин в ТГ).
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🏆 Участники с повышенным шансом</div>
+        <div class="top-list">
+            <div class="top-row">
+                <span><strong>@pionist1337</strong></span>
+                <span class="mult-badge x3">X3 ШАНС</span>
+            </div>
+            <div class="top-row">
+                <span><strong>XxX</strong> (@Sava_jirnost)</span>
+                <span class="mult-badge x2">X2 ШАНС</span>
+            </div>
+            <div class="top-row">
+                <span><strong>Matviy</strong> (@Matttviy_11)</span>
+                <span class="mult-badge x2">X2 ШАНС</span>
+            </div>
+            <div class="top-row">
+                <span><strong>THE | BEL1AA</strong> (@Bel1aaQ)</span>
+                <span class="mult-badge x2">X2 ШАНС</span>
+            </div>
+            <div class="top-row">
+                <span><strong>finik</strong> (@finik3462)</span>
+                <span class="mult-badge x2">X2 ШАНС</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🔗 Соцсети и поддержка</div>
+        <div class="links-grid">
+            <a href="https://t.me/JeL_BrO" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Telegram Канал</a>
+            <a href="https://www.twitch.tv/jel_bro" target="_blank" rel="noopener noreferrer" class="btn btn-twitch">Twitch Стримы</a>
+            <a href="https://www.tiktok.com/@jeel_bro0" target="_blank" rel="noopener noreferrer" class="btn btn-tt">TikTok @jeel_bro0</a>
+            <a href="https://www.donationalerts.com/r/jel_bro" target="_blank" rel="noopener noreferrer" class="btn btn-donate">DonationAlerts (X2)</a>
+            <a href="https://fortcase.app" target="_blank" rel="noopener noreferrer" class="btn btn-case">FortCase (Промо: JEL_BRO)</a>
+        </div>
+        <p class="promo-note">Нажми на ник <strong>Jeel_BrO</strong> в правилах выше, чтобы скопировать его в буфер обмена.</p>
+    </div>
+</div>
+
+<script>
+    function copyNick() {
+        navigator.clipboard.writeText("Jeel_BrO");
+        alert("Ник Jeel_BrO скопирован! Вставь его в поиске друзей в Fortnite.");
+    }
+
+    const targetDate = new Date("2027-01-12T18:00:00+03:00").getTime();
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "<div style='grid-column: 1 / -1; font-weight: 900; color: #ffd166; font-size: 1.2rem;'>СТРИМ УЖЕ ИДЁТ! ЗАЛЕТАЙ НА TWITCH!</div>";
+            return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = String(d).padStart(2, '0');
+        document.getElementById("hours").innerText = String(h).padStart(2, '0');
+        document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+        document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+</body>
+</html>
